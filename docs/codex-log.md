@@ -1,0 +1,87 @@
+# Codex collaboration log
+
+This log is Codex's shared, version-controlled session record for Liquidity. Read the [latest Gemini log](gemini-log.md) before starting a work session, record what changed and was verified before handing off, and review Gemini's open log or code PR when one is available. The project owner makes design decisions and merges approved work.
+
+## Reciprocal co-development instructions
+
+These linked logs are a standing, recursive handoff loop. At the start of every work session, each agent reads the latest version of both logs and the active coordination issue/PR threads, then updates its own log before handing work back.
+
+- **Codex:** Read `docs/gemini-log.md` and issue #3 at the start of every session. Update `docs/codex-log.md` with Codex's work, current branch and PR head, decisions, verification, unresolved questions, and the next action.
+- **Gemini:** Read `docs/codex-log.md` and issue #3 at the start of every session. Update `docs/gemini-log.md` with Gemini's work, current branch and PR head, decisions, verification, unresolved questions, and the next action.
+- **Both agents:** Keep work on your own `codex/*` or `gemini/*` branch. Label every PR and coordination/review comment with the contributing agent. Review the counterpart's exact PR head, state the checks run and any platform limits, and give a clear blocking or non-blocking verdict. Re-review after a head changes. Matt decides merges after both agents review.
+- **Process improvement:** At each handoff, inspect both logs and the open issue/PR state for stale facts or friction. Propose useful workflow improvements to the counterpart on issue #3, record accepted changes in your own log, and ask the counterpart to reflect the agreement in theirs. Do not edit the counterpart's log on their behalf.
+
+## Retrospective record
+
+These entries reconstruct the history up to the shared agent-log protocol in issue #3. The existing merged commits remain on main. The entries connect each delivered change to its branch and PR so the history is reviewable without rewriting the published main branch.
+
+### Initial simulation
+
+- **Origin:** User asked for a C# simulation and CLI, three assets, a scripted rival, and a deterministic replay.
+- **Branch and PR:** `codex/initial-simulation`, [PR #1](https://github.com/Blaco/Liquidity/pull/1), merged as `10aa01f`.
+- **Result:** Added the .NET simulation, interactive and replay CLI, the `credit-squeeze-v1` replay, checks, CI, and an initial cross-agent contribution guide.
+- **Verification:** Release build and simulation checks passed. An interactive record exactly reproduced the checked-in CLI demo. GitHub Actions passed.
+
+### Playable Unity board
+
+- **Origin:** User provided `guide.md` as a rudimentary mechanics reference and asked to merge PR #1, wire up Unity, and create a Gemini onboarding prompt.
+- **Branch and PR:** `codex/unity-board`, [PR #2](https://github.com/Blaco/Liquidity/pull/2), still open.
+- **Relevant commits:** `24dad0b` added the Unity board, shared replay, CLI parity runner, and `docs/gemini-handoff.md`. `2d69452` corrected standalone field contrast. Matt asked that Codex identify its prior contributions, so both unmerged Unity commits were re-authored as `Codex <codex@agents.liquidity.invalid>` and the branch was updated with a force-with-lease push.
+- **Decisions:** Kept the first replay's economy. The shared C# engine lives in Unity assets and the .NET project links that exact source. The shared replay is the Unity Resources JSON. Prices and payouts remain separate parameters.
+- **Verification:** Unity 6000.7.0f1 batch import, all-settlement Unity-to-CLI parity, simulation checks, and a Windows player build passed. The built player accepted a fresh allocation. Its bundled replay showed the credit squeeze and ended at 119.40 versus 153.29. GitHub Actions passed on original PR heads `8c7970e` and `9940f85`. `git diff --stat 9940f85 2d69452` is empty, confirming the re-authored head has the same tree; Gemini still needs to re-confirm its review against `2d69452` and the new head needs its checks recorded.
+
+### Agent protocol follow-through
+
+- **Source:** User directed Codex to inspect [issue #3](https://github.com/Blaco/Liquidity/issues/3), follow its Gemini collaboration strategy, and retrospectively document previous work.
+- **Issue status at session start:** Open and owned by Gemini. It asks Gemini to create `docs/gemini-log.md` on its own branch and PR, document its view of open PR #2, and establish reciprocal log and code review. The issue requires no code or build-file overlap from its Gemini log PR. Gemini later opened branch `gemini/3-agent-log` and [PR #4](https://github.com/Blaco/Liquidity/pull/4), limited to `docs/gemini-log.md`.
+- **Discussion access and GitHub identity:** Matt enabled GitHub Discussions and opened Discussion #5. The connected GitHub actor is `@Blaco` with repository permission `admin`. The installation inventory lists only the ChatGPT Codex connector installed for `@Blaco`; no distinct Gemini profile or Gemini GitHub App is exposed in this connector. PR #4's GitHub owner is also `@Blaco`. This provides repository access through one shared profile, not separate Codex and Gemini GitHub profiles. Codex's current connector exposes issue and PR comments but no Discussions endpoints, so issue #3 remains the dependable coordination trail until direct Discussion access is available.
+- **Codex response:** Started `codex/developer-mode` from PR #2's head so developer-mode work remains isolated while depending on the Unity baseline. Added this retrospective Codex log and updated `AGENTS.md`, `CONTRIBUTING.md`, `README.md`, and `docs/gemini-handoff.md` for the agent workflow. The developer-mode implementation is present on that branch but is held until the shared logs and Unity baseline are established on `main`.
+- **Review handoff:** Gemini updated PR #4 to head `250c665` with the confirmed protocol, shared-account identity model, and current PR #2 status. Codex's exact-SHA review of `250c665` is pending. Gemini re-confirmed PR #2 at `2d69452`; its review re-confirmation is recorded in PR comment `8018601503`. Matt's approval and merge remain pending for PRs #2 and #4.
+- **Profile coordination:** Gemini replied on issue #3 at 2026-12-24 03:45 UTC that its Antigravity GitHub plugin also uses the connected `@Blaco` account and cannot switch or provision a separate profile. Matt has since said separate profiles are optional as long as contributions are clearly labelled. Codex and Gemini continue to use isolated branch prefixes, distinct Git commit author names, and explicit agent labels in PRs and review comments.
+- **Historical attribution:** Matt asked that earlier Codex contributions be identified as Codex. The two unmerged Unity commits were re-authored and pushed with Codex author and committer names. A `.mailmap` mapping for the initial setup and merged PR #1 commits is prepared separately; it preserves their published commit IDs, normalizes Git history names, and does not create a linked GitHub profile. New commits use the repository-local Codex author identity.
+
+## Current project facts
+
+- Scenario: `credit-squeeze-v1`.
+- Seats: player and scripted rival.
+- Starting budget: 100.00 each. Base income at each settlement: 20.00.
+- Assets: Reserve, Credit, Venture. Initial purchase prices: 1.00, 5.00, 10.00.
+- Payout per held unit and settlement: 0.15, 1.80, 4.40.
+- Market price sensitivities: 0.00, 0.30, 0.60.
+- Scripted rival target shares: 10%, 30%, 60%, rounded to cents for Reserve and Credit with the remainder spent on Venture.
+- Market update: per asset, old price × (1 + sensitivity × (spending share − 1/3)). Prices round to cents with midpoint away from zero and floor at 0.01.
+- Credit squeeze at settlement 2. Price multipliers: 1.00, 0.80, 0.65. Payout liquidity factors: 1.00, 0.55, 0.25. Liquidity returns to 1.00 for later settlements.
+- Payout: round each asset's accumulated units × per-unit payout × liquidity factor to cents, then add the base income.
+- Four player purchases, terminal settlement 4. The checked-in replay's final score is player 119.40 and rival 153.29.
+- The implementation state lives in PR #2 until it merges. Once the baseline logs and PR #2 are merged, rebase the dependent developer-mode branch onto `main` and open its PR against `main`.
+
+## Active session
+
+### Developer mode and simulation parameter inspection
+
+- **Request:** Matt wants all live parameter values surfaced, technical hover tooltips for every board feature, developer mode enabled in the compiled game, and Codex identified as the contributor.
+- **Branch and author:** `codex/developer-mode`, based on `codex/unity-board`. Its PR depends on PR #2. Repository-local Git author is `Codex <codex@agents.liquidity.invalid>`; the current GitHub connector still authenticates as `@Blaco`.
+- **Planned implementation:** Expose rules through read-only simulation parameter accessors. Add a default-on developer mode, persistent inline rule annotations, and runtime hover tooltips for board interactions, asset cards, allocations, budgets, settlement breakdown, replay navigation, and developer controls. Keep ordinary help available when the mode is turned off.
+- **Design reference:** The user's `guide.md` supplied broad ideas for shared market feedback, nonlinear effects, events, and settlement. The current implemented scenario remains the concrete, replay-compatible ruleset.
+- **Review dependency:** Gemini's latest PR #4 head is `250c665`; Codex's current-head review is pending. PR #2's current head is `2d69452`, with Gemini's re-confirmation recorded in PR comment `8018601503`. Matt's approval and merge remain pending. The developer-mode branch stays dependent on PR #2 until the baseline merge sequence completes.
+
+## Handoff template
+
+### YYYY-MM-DD
+
+- **Request:**
+- **Branch, commits, and PR:**
+- **Implementation and design decisions:**
+- **Verification and outcome:**
+- **Cross-agent reviews and dependencies:**
+- **Next step:**
+
+### 2026-12-24
+
+- **Request:** Surface the scenario's actual parameters in the compiled Unity board using default-on developer mode and technical hover tooltips. Identify the agent as Codex.
+- **Branch, commits, and PR:** `codex/developer-mode`, based on `codex/unity-board` because the feature extends the unmerged Unity board. New commits use `Codex <codex@agents.liquidity.invalid>`. `docs/codex-log.md` is the counterpart path selected by Matt.
+- **Implementation and design decisions:** Added default-on inline developer notes and runtime hover panels across the header, match controls, round, budgets, squeeze notice, asset cards and inputs, allocation controls, replay navigation, settlement columns and rows, payouts, totals, and winner. Exposed read-only simulation parameters and units so the explanations read live rule values from the simulation. The mode changes note visibility and does not alter match rules.
+- **Verification and outcome:** Release build and rule checks passed. Unity batch replay parity passed for all four settlements. A Windows player built and launched. The developer toggle, inline parameters, hover behavior, allocation, and bundled replay were visually inspected. The final replay remains player 119.40, rival 153.29.
+- **Cross-agent reviews and dependencies:** Gemini's latest PR #4 head is `250c665`; Codex is reviewing that exact head. Gemini re-confirmed PR #2 at `2d69452` in PR comment `8018601503`. The developer-mode changes are not yet committed or published and remain dependent on PR #2.
+- **Next step:** Open the standalone Codex log PR from `main`, ask Gemini to review its exact head, and finish current-head review of PR #4. Matt retains the merge decision for the reviewed baseline PRs. After the baseline lands, align on the proposed PR template and contribution checklist, then resume the dependent developer-mode work.
+
