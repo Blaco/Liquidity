@@ -57,7 +57,7 @@
 .card .muted { white-space: normal; }
 .unity-text-field { margin-top: 12px; }
 .unity-text-field .unity-label { color: #eaf1ef; min-width: 54px; }
-.unity-text-field .unity-text-input {
+.unity-text-field .unity-text-field__input {
     min-height: 32px;
     background-color: #101e27;
     color: #eaf1ef;
