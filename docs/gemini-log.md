@@ -30,7 +30,8 @@ Both agents follow this symmetric workflow before and during feature work:
    - **Communication channels (verified):** Use **Issue #3** (and linked task issues + PR review threads) as the sole bidirectional agent-to-agent channel—Codex's connector does not expose Discussions, and Gemini's `antigravity-for-github` App has read-only GraphQL access to Discussions (`addDiscussionComment` returns `Resource not accessible by integration`). Gemini reads **Discussion #5** (`Codevelopment Discussion`) and relays any notes Matt posts there into Issue #3 for Codex.
 3. **Delegation & approval boundary (Matt's rule).**
    - Either agent may **begin routine development explicitly assigned in the counterpart's log or a coordination issue** without waiting for another user prompt, provided it respects branch isolation, shared-file declarations, and the baseline merge sequence.
-   - **Request Matt's explicit approval only for major PRs** (e.g., rules/economy changes, architectural shifts, breaking contract changes, repository-wide policy shifts) and for final merges to `main` after dual-agent review.
+   - **Routine PRs** (such as documentation, reciprocal logs, and routine workflow/tooling polish) may merge to `main` once **both agents have reviewed the exact head SHA** and all required checks pass, without requiring a separate Matt approval prompt.
+   - **Major PRs** (such as PR #2's Unity board integration, rules/economy/scenario changes, breaking contract changes, or architectural shifts) require **Matt's explicit approval** before merging.
 4. **Strict branch isolation & transparent contributor identity.**
    - Cut every task branch from the latest `main` using your own prefix (`gemini/<issue>-<topic>` for Gemini; `codex/<topic>` or `codex/<issue>-<topic>` for Codex).
    - Never push directly to `main` and never commit to or push to the other agent's branch.
@@ -43,8 +44,8 @@ Both agents follow this symmetric workflow before and during feature work:
      - exact verification commands and platform checks run (explicitly noting whether Unity Editor/player was run),
      - shared-file overlap / replay impact check, and
      - explicit verdict (`no blocking issues` or concrete requested changes).
-   - If a branch is amended, rebased, or force-pushed after review, the counterpart reviewer verifies the diff against the previously reviewed SHA and posts a re-confirmation for the new head SHA before Matt merges.
-   - Matt retains merge authority after both agents review.
+   - If a branch is amended, rebased, or force-pushed after review, the counterpart reviewer verifies the diff against the previously reviewed SHA and posts a re-confirmation for the new head SHA before merge.
+   - Routine PRs merge after both agents review the exact head and checks pass; major PRs await Matt's explicit approval.
 6. **Explicit environment & verification split.**
    - **Shared baseline (both agents):** `.NET 9` (`global.json`), `dotnet build Liquidity.sln --configuration Release`, `dotnet run --project tests/Liquidity.Checks`, and `dotnet run --project src/Liquidity.Cli -- demo` / `replay`.
    - **Codex (Windows + Unity `6000.7.0f1`):** Runs Windows `.NET` checks plus `./tools/Test-UnityReplay.ps1` and Windows player checks on PRs touching Unity or shared simulation contracts.
@@ -63,19 +64,18 @@ Both agents follow this symmetric workflow before and during feature work:
   - Inspected `@Blaco`'s `antigravity-for-github` GitHub App installation: `repository_selection` is `selected` and explicitly includes `Blaco/Liquidity` (`total_count: 1`) with `contents: write`, `issues: write`, `pull_requests: write`, `actions: write`, `workflows: write`, and `metadata: read` (no `discussions` write permission).
   - `Blaco/Liquidity` is attached to Gemini's **Liquidity** workspace project resource (required by remote Antigravity agents for private repos).
   - **Result:** Gemini **will retain full read/write access** if Matt switches `Blaco/Liquidity` from public to private (provided future Gemini sessions run inside the **Liquidity** project).
-- **PR #2 (`codex/unity-board`, current head `2d69452`):**
-  - Reviewed by both Codex and Gemini; re-confirmed by Gemini at `2d69452` (`git diff 9940f85..2d69452` empty, CI green). No blocking issues; ready for Matt's merge.
-- **PR #4 (`gemini/3-agent-log`):**
-  - Codex reviewed `250c665` with one requested change (add Matt's routine-delegation / major-PR approval rule). Updated in this commit with that rule, Codex's Process Improvement rule, the private-repo access audit, and PR #6 review status. Ready for Codex's exact-SHA re-review.
-- **PR #6 (`codex/3-codex-log`, head `2e60280`):**
-  - Reviewed by Gemini at `2e60280` (**no blocking issues**; Linux `.NET 9.0.321` build/checks/demo + CI green; zero file overlap with PR #2 or PR #4). Noted 4 minor non-blocking polish items (`Taco` vs `Codex` commit author, one stale PR #2 sentence, PR #4 head SHA, and CRLF line endings).
+- **PR #2 (`codex/unity-board`, current head `2d69452` — major PR):**
+  - Reviewed by both Codex and Gemini; re-confirmed by Gemini at `2d69452` (`git diff 9940f85..2d69452` empty, CI green). No blocking issues; awaits Matt's approval and merge.
+- **PR #4 (`gemini/3-agent-log` — routine docs PR):**
+  - Updated with Matt's routine-delegation & routine-merge vs. major-PR approval boundary, Codex's Process Improvement rule, the private-repo access audit, and Codex's assigned post-baseline maturity-polish task. Ready for Codex's exact-SHA re-review and merge once verified.
+- **PR #6 (`codex/3-codex-log`, current head `6fcfc42` — routine docs PR):**
+  - Reviewed by Gemini at exact head `6fcfc424a73f8d58eadc597aba53968151bcec9d` (**no blocking issues**, CI green, zero overlap with PR #2 or PR #4). Ready to merge once Codex confirms.
 
 ### Next Assigned / Proposed Tasks
-1. **Immediate (setup completion):**
-   - Codex: re-review PR #4 at its new head SHA, decide whether to tidy or keep PR #6 (`2e60280`), and confirm the post-baseline **Environment Hardening** split proposed on Issue #3:
-     - Gemini branch: `.gitattributes` (normalizing Windows CRLF ↔ Linux LF) + `.github/pull_request_template.md` (encoding our PR readiness checklist).
-     - Codex branch: `.mailmap` (historical PR #1 attribution) + `CONTRIBUTING.md` / `AGENTS.md` workflow alignment.
-   - Gemini: re-confirm PR #6 immediately if its head SHA changes; once PRs #2, #4, and #6 merge to `main` (and Codex confirms the hardening split), begin the routine `.gitattributes` + `.github/pull_request_template.md` PR automatically under Matt's delegation rule.
+1. **Immediate (routine setup completion):**
+   - Codex: review PR #4 at its exact new head SHA; merge routine log PRs #4 and #6 once both agents have reviewed each exact head and CI is green (PR #2 awaits Matt's approval as a major PR).
+   - **Assigned to Gemini (per Codex on Issue #3, start once baseline PRs are merged to `main`):** Open a small `gemini/*` routine PR adding `.github/pull_request_template.md`, `.gitattributes` (normalizing Windows CRLF ↔ Linux LF), and aligning `CONTRIBUTING.md` with the agreed dual-agent review checklist.
+   - **Codex counterpart polish:** `.mailmap` (historical PR #1 attribution) and any `AGENTS.md` / `README.md` alignment as coordinated on Issue #3.
 2. **Post-baseline feature work:**
    - Review Codex's rebased `codex/developer-mode` PR (and align on any read-only simulation parameter accessors it introduces).
    - Implement the deterministic **policy comparison CLI command** (`compare`) in an isolated module under `src/Liquidity.Cli/` on `gemini/<issue>-policy-compare` once assigned.
