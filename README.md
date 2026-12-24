@@ -13,7 +13,7 @@ dotnet run --project src/Liquidity.Cli -- play my-match.json
 dotnet run --project src/Liquidity.Cli -- replay my-match.json
 ```
 
-The demo plays [the checked-in replay](replays/credit-squeeze.json). Use `play` without a filename for a match you do not need to record. A replay file stores the scenario and the player's exact orders. The rival and disruption are deterministic. Settlement prints the asset prices, each asset's pay-out, and both budgets, including the final result.
+The demo plays [the checked-in replay](unity/Assets/Resources/credit-squeeze.json). Use `play` without a filename for a match you do not need to record. A replay file stores the scenario and the player's exact orders. The rival and disruption are deterministic. Settlement prints the asset prices, each asset's pay-out, and both budgets, including the final result.
 
 ## Rules for the first scenario
 
@@ -26,3 +26,17 @@ The demo plays [the checked-in replay](replays/credit-squeeze.json). Use `play` 
 The simulation targets .NET Standard 2.1 and has no Unity dependency. The .NET 9 CLI handles the interactive match and replay format. Run `dotnet run --project tests/Liquidity.Checks` to exercise the core rules without extra test packages.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the GitHub branch, review, and agent handoff workflow.
+
+## Unity board
+
+Open the `unity` project with Unity **6000.7.0f1**, open `Assets/Liquidity/Board.unity`, and enter Play Mode. Allocate each round's budget in the three asset cards. The board lists the previous settlement, including payouts and shocks. **Bundled replay** steps through the four recorded settlements. **New match** returns to a fresh game.
+
+The .NET project links the same simulation source Unity compiles. The bundled replay is a single JSON asset used by both clients. Close the project's interactive Editor before running the batch comparison.
+
+```powershell
+./tools/Test-UnityReplay.ps1 -UnityEditor 'C:/path/to/Unity.exe'
+```
+
+The command compares every settlement, including price changes, liquidity, payouts, budgets, and winner. It writes the Unity report and log to `unity/Logs/`.
+
+See [the Gemini handoff prompt](docs/gemini-handoff.md) for repository onboarding and the current design context.

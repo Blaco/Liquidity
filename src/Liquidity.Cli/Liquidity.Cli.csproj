@@ -6,6 +6,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Liquidity.Simulation/Liquidity.Simulation.csproj" />
-    <None Include="../../replays/credit-squeeze.json" Link="credit-squeeze.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../unity/Assets/Resources/credit-squeeze.json" Link="credit-squeeze.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

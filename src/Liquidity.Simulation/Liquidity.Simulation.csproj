@@ -3,4 +3,7 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <ImplicitUsings>disable</ImplicitUsings>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../unity/Assets/Liquidity/Simulation/*.cs" LinkBase="Simulation" />
+  </ItemGroup>
 </Project>

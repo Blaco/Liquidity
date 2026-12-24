@@ -3,3 +3,12 @@
 .vs/
 .idea/
 TestResults/
+
+/unity/Library/
+/unity/Temp/
+/unity/Logs/
+/unity/UserSettings/
+/unity/MemoryCaptures/
+/unity/Builds/
+/unity/*.csproj
+/unity/*.sln
