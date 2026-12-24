@@ -1,0 +1,9 @@
+{
+  "scenario": "credit-squeeze-v1",
+  "orders": [
+    { "stage": 0, "reserve": 40, "credit": 40, "venture": 20 },
+    { "stage": 1, "reserve": 30, "credit": 10, "venture": 9.20 },
+    { "stage": 2, "reserve": 10, "credit": 15, "venture": 18.56 },
+    { "stage": 3, "reserve": 10, "credit": 30, "venture": 41.08 }
+  ]
+}

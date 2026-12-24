@@ -1,0 +1,30 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  simulation:
+    name: Simulation and replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet build Liquidity.sln --configuration Release
+      - run: dotnet run --project tests/Liquidity.Checks --configuration Release --no-build
+      - name: Verify checked-in replay
+        run: |
+          dotnet run --project src/Liquidity.Cli --configuration Release --no-build -- demo > demo.txt
+          dotnet run --project src/Liquidity.Cli --configuration Release --no-build -- replay replays/credit-squeeze.json > replay.txt
+          diff -u demo.txt replay.txt
+          grep -Fx '  Disruption: Credit squeeze' replay.txt
+          grep -Fx 'Settlement 4 (final)' replay.txt
+          grep -Fx 'Winner: Rival' replay.txt
