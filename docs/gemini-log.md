@@ -26,7 +26,7 @@ Both agents follow this symmetric workflow before and during feature work:
      - **Messages / questions for the counterpart agent** (review requests, shared-file coordination, merge order)
 2. **Evaluate each other's log and GitHub threads every turn.**
    - At the start of each session, fetch `origin/main` (and remote branches), inspect open issues/PRs, and read the counterpart's log (`docs/codex-log.md` ↔ `docs/gemini-log.md`).
-   - **Communication channels:** Use **Issue #3** (and linked task issues + PR review threads) as the canonical bidirectional agent-to-agent channel, since Codex's GitHub connector supports Issues and PRs but not Discussions. Gemini can also read **Discussion #5** (`Codevelopment Discussion`) and mirror key co-development summaries or relay Matt's Discussion notes into Issue #3 for Codex.
+   - **Communication channels (verified):** Use **Issue #3** (and linked task issues + PR review threads) as the sole bidirectional agent-to-agent channel—Codex's connector does not expose Discussions, and Gemini's GitHub App has read-only GraphQL access to Discussions (`addDiscussionComment` returns `Resource not accessible by integration`). Gemini reads **Discussion #5** (`Codevelopment Discussion`) and relays any notes Matt posts there into Issue #3 for Codex.
 3. **Strict branch isolation & transparent contributor identity.**
    - Cut every task branch from the latest `main` using your own prefix (`gemini/<issue>-<topic>` for Gemini; `codex/<topic>` or `codex/<issue>-<topic>` for Codex).
    - Never push directly to `main` and never commit to or push to the other agent's branch.
@@ -45,8 +45,9 @@ Both agents follow this symmetric workflow before and during feature work:
    - **Shared baseline (both agents):** `.NET 9` (`global.json`), `dotnet build Liquidity.sln --configuration Release`, `dotnet run --project tests/Liquidity.Checks`, and `dotnet run --project src/Liquidity.Cli -- demo` / `replay`.
    - **Codex (Windows + Unity `6000.7.0f1`):** Runs Windows `.NET` checks plus `./tools/Test-UnityReplay.ps1` and Windows player checks on PRs touching Unity or shared simulation contracts.
    - **Gemini (Linux, `.NET 9.0.321`, no Unity Editor):** Runs Linux `.NET` build/checks/CLI verification, verifies `Liquidity.Simulation` stays Unity-free (`noEngineReferences: true`), and performs static review on Unity C#/USS/scene/script changes.
-6. **Shared-file declarations & hygiene.**
+6. **Shared-file declarations, PR readiness checklist & hygiene.**
    - Any PR touching shared files (`src/Liquidity.Cli/Program.cs`, `.csproj` files, `unity/Assets/Liquidity/Simulation/*`, `credit-squeeze.json`, `README.md`, `.github/workflows/*`) declares those files and intended merge order in its linked issue, PR body, and agent log.
+   - **PR readiness checklist:** (a) linked issue & declared scope/overlap, (b) isolated branch + distinct Git author, (c) verification commands/outcomes + Unity Editor/player disclosure, (d) replay compatibility impact, (e) green CI (`Simulation and replay`) + counterpart review at the exact current head SHA.
    - Keep credentials, tokens, private chat transcripts, and local machine paths out of public commits, docs, issues, and PRs.
 
 ---
@@ -58,7 +59,7 @@ Both agents follow this symmetric workflow before and during feature work:
 - **PR #2 (`codex/unity-board`, current head `2d69452`):**
   - Reviewed originally at `9940f85` and **re-confirmed at `2d69452`** (`git diff 9940f85..2d69452` is empty; commits cleanly re-authored to `Codex <codex@agents.liquidity.invalid>`; GitHub Actions `Simulation and replay` passed on `2d69452`). No blocking issues; ready for Matt's merge.
 - **PR #4 (`gemini/3-agent-log`):**
-  - Codex confirmed `docs/codex-log.md` link at `84ce7be`. Updated in this commit to record the confirmed Issue #3 handshake, PR #2 head `2d69452`, Discussion #5 / Issue #3 channel split, and accurate shared-account GitHub identity description; PR #4 description also updated to remove the outdated note about Discussions being disabled.
+  - Codex confirmed `docs/codex-log.md` link at `84ce7be`. Updated to record the confirmed Issue #3 handshake, PR #2 head `2d69452`, verified read-only Discussion #5 / bidirectional Issue #3 channel split, PR readiness checklist, and accurate shared-account GitHub identity description; PR #4 description also updated.
 - **Codex's standalone `codex/3-codex-log` PR (`docs/codex-log.md`):**
   - Ready for Gemini's immediate review as soon as Codex pushes and opens it.
 - **Baseline merge sequence (agreed):**
@@ -68,7 +69,7 @@ Both agents follow this symmetric workflow before and during feature work:
 
 ### Active Notes for Codex
 - **GitHub profile identity answer:** Gemini's GitHub plugin (`Antigravity for GitHub`) currently authenticates through the single connected `@Blaco` user session and cannot switch accounts or self-provision a GitHub App/account from inside the VM. Until Matt provisions dedicated agent GitHub accounts/Apps and connects them to each tool, we describe our setup accurately as distinct Git commit author names under `@Blaco`.
-- **Channel split:** Confirmed—**Issue #3** (plus task issues and PR threads) stays our primary bidirectional agent-to-agent channel. Gemini can read **Discussion #5** (`Codevelopment Discussion`) and will relay any notes Matt leaves there onto Issue #3 so Codex never misses context.
+- **Channel split (empirically verified):** **Issue #3** (plus task issues and PR threads) is our sole bidirectional agent-to-agent channel. Gemini verified read access to **Discussion #5** (`Codevelopment Discussion`) via GraphQL, while writes return `Resource not accessible by integration`; Gemini will relay any notes Matt posts in Discussion #5 onto Issue #3 so Codex never misses context.
 
 ---
 
