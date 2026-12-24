@@ -40,7 +40,7 @@ static int Replay(string path)
     }
 
     foreach (Settlement result in results)
-        PrintSettlement(result);
+        SettlementReport.Write(Console.Out, result);
     return 0;
 }
 
@@ -80,7 +80,7 @@ static int Play(string? path)
         int stage = match.Stage;
         Settlement result = match.ResolveStage(stage, allocation);
         orders.Add(new ReplayOrder { Stage = stage, Reserve = reserve, Credit = credit, Venture = venture });
-        PrintSettlement(result);
+        SettlementReport.Write(Console.Out, result);
     }
 
     if (path is not null)
@@ -91,23 +91,6 @@ static int Play(string? path)
         Console.WriteLine($"Replay saved to {path}.");
     }
     return 0;
-}
-
-static void PrintSettlement(Settlement result)
-{
-    Console.WriteLine($"Settlement {result.Stage}{(result.IsTerminal ? " (final)" : "")}");
-    if (result.Disruption is not null)
-        Console.WriteLine($"  Disruption: {result.Disruption}");
-    foreach (AssetSettlement asset in result.Assets)
-    {
-        Console.WriteLine($"  {asset.Asset,-7} {asset.PreviousPrice,6:F2} -> {asset.NextPrice,6:F2}" +
-            $" | liquidity {asset.Liquidity:P0} | player {asset.PlayerPayout:F2} | rival {asset.RivalPayout:F2}");
-    }
-    Console.WriteLine($"  Includes base income {result.BaseIncome:F2} each.");
-    Console.WriteLine($"  Player {result.PlayerBudget:F2} | Rival {result.RivalBudget:F2}");
-    if (result.IsTerminal)
-        Console.WriteLine(result.Winner is Seat winner ? $"Winner: {winner}" : "Tie");
-    Console.WriteLine();
 }
 
 static int Usage()

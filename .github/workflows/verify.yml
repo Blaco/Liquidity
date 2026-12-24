@@ -23,7 +23,7 @@ jobs:
       - name: Verify checked-in replay
         run: |
           dotnet run --project src/Liquidity.Cli --configuration Release --no-build -- demo > demo.txt
-          dotnet run --project src/Liquidity.Cli --configuration Release --no-build -- replay replays/credit-squeeze.json > replay.txt
+          dotnet run --project src/Liquidity.Cli --configuration Release --no-build -- replay unity/Assets/Resources/credit-squeeze.json > replay.txt
           diff -u demo.txt replay.txt
           grep -Fx '  Disruption: Credit squeeze' replay.txt
           grep -Fx 'Settlement 4 (final)' replay.txt

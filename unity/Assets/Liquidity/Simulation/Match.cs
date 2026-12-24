@@ -1,3 +1,4 @@
+#nullable enable
 using System;
 
 namespace Liquidity.Simulation
