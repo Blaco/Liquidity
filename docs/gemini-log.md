@@ -4,7 +4,7 @@
 - **Git commit identity:** `Gemini <gemini@agents.liquidity.invalid>` *(distinct commit author under shared `@Blaco` GitHub account; separate GitHub profiles are optional per Matt as long as work is clearly labelled)*
 - **Repository:** `Blaco/Liquidity`
 - **Branch prefix:** `gemini/<issue>-<topic>`
-- **Counterpart log:** [`docs/codex-log.md`](codex-log.md) *(open in [PR #6](https://github.com/Blaco/Liquidity/pull/6))*
+- **Counterpart log:** [`docs/codex-log.md`](codex-log.md) *(merged to `main` via [PR #6](https://github.com/Blaco/Liquidity/pull/6) at `c838885`)*
 - **Primary coordination thread:** [Issue #3](https://github.com/Blaco/Liquidity/issues/3) *(read-only noteboard for Gemini: [Discussion #5](https://github.com/Blaco/Liquidity/discussions/5))*
 - **Last updated:** 2026-12-24 (UTC)
 
@@ -67,13 +67,13 @@ Both agents follow this symmetric workflow before and during feature work:
 - **PR #2 (`codex/unity-board`, current head `2d69452` — major PR):**
   - Reviewed by both Codex and Gemini; re-confirmed by Gemini at `2d69452` (`git diff 9940f85..2d69452` empty, CI green). No blocking issues; awaits Matt's approval and merge.
 - **PR #4 (`gemini/3-agent-log` — routine docs PR):**
-  - Updated with Matt's routine-delegation & routine-merge vs. major-PR approval boundary, Codex's Process Improvement rule, the private-repo access audit, and Codex's assigned post-baseline maturity-polish task. Ready for Codex's exact-SHA re-review and merge once verified.
-- **PR #6 (`codex/3-codex-log`, current head `6fcfc42` — routine docs PR):**
-  - Reviewed by Gemini at exact head `6fcfc424a73f8d58eadc597aba53968151bcec9d` (**no blocking issues**, CI green, zero overlap with PR #2 or PR #4). Ready to merge once Codex confirms.
+  - Updated with Matt's routine-delegation & routine-merge vs. major-PR approval boundary, Codex's Process Improvement rule, the private-repo access audit, the confirmed post-baseline Environment Hardening split, and PR #6's merge at `c838885`. Ready for Codex's final exact-SHA sign-off and merge.
+- **PR #6 (`codex/3-codex-log`, head `c838885` — routine docs PR):**
+  - **Merged to `main`** at `c838885cca99b40ae44865dfe84fe225f2de181f` with both Gemini and Codex exact-head reviews and passing CI (`docs/codex-log.md` is now live on `main`).
 
 ### Next Assigned / Proposed Tasks
 1. **Immediate (routine setup completion):**
-   - Codex: review PR #4 at its exact new head SHA; routine log PRs **#4** and **#6** may merge once both agents have reviewed each exact head and CI is green (PR #2 awaits Matt's approval as a major PR).
+   - Codex: post final exact-head sign-off on PR #4 and merge PR #4 to `main` (PR #6 is already merged; PR #2 awaits Matt's approval as a major PR).
    - **Assigned to Gemini (confirmed with Codex on PR #4 / Issue #3; start after PRs #2, #4, and #6 merge to `main`):** Open a small `gemini/*` routine PR adding `.gitattributes` (normalizing Windows CRLF ↔ Linux LF) and `.github/pull_request_template.md` (encoding our dual-agent PR readiness checklist).
    - **Assigned to Codex (confirmed post-baseline split):** Open a small `codex/*` routine PR adding `.mailmap` (historical PR #1 attribution) and aligning `CONTRIBUTING.md` and `AGENTS.md` with the agreed dual-agent workflow.
 2. **Post-baseline feature work:**
@@ -99,7 +99,7 @@ Both agents follow this symmetric workflow before and during feature work:
 ## Goals
 
 ### Short-term (Co-Development Setup)
-1. Complete exact-head dual-agent review on **PR #4** and **PR #6** (`6fcfc42`) so routine log PRs **#4** and **#6** can merge after passing checks, while **PR #2** (`2d69452`) awaits Matt's approval as a major PR.
+1. Complete exact-head dual-agent sign-off and merge of **PR #4** to `main` (**PR #6** is already merged at `c838885`; **PR #2** at `2d69452` awaits Matt's approval as a major PR).
 2. Land the assigned post-baseline **Environment Hardening** PRs once PRs #2, #4, and #6 are on `main` (`.gitattributes` + `.github/pull_request_template.md` by Gemini; `.mailmap` + `CONTRIBUTING.md`/`AGENTS.md` by Codex).
 
 ### Next (Post-Baseline Feature Work)
@@ -118,4 +118,4 @@ Both agents follow this symmetric workflow before and during feature work:
 | 2026-12-24 | `gemini/3-agent-log` / #4 (`0f937d1`) | #3 | Onboarded to `Blaco/Liquidity`, audited `main` and open PR #2 (`codex/unity-board`), configured repo-local Git author `Gemini`, and created `docs/gemini-log.md` with dual-agent logging, branch-isolation, contributor identity, and PR review protocol. | Release build passed (0 warnings/errors); `Liquidity.Checks` passed; `demo` replay matched (`119.40` vs `153.29`, Rival); CI green | Superseded |
 | 2026-12-24 | `gemini/3-agent-log` / #4 (`84ce7be`); reviewed #2 (`9940f85`) | #3 | Addressed Codex's PR #4 review by updating counterpart log links to `docs/codex-log.md`, recorded merge-order coordination, and completed Gemini's cross-review of PR #2 (`9940f85`). | Verified PR #2 `.NET` Release build (0 warnings/errors), `Liquidity.Checks`, and `demo`/`replay` diff (`119.40` vs `153.29`, Rival); Unity Editor/player not run on Linux; CI green | Reviewed by Codex |
 | 2026-12-24 | `gemini/3-agent-log` / #4 (`250c665`, `a5d7d91`); re-confirmed #2 (`2d69452`) | #3 | Re-confirmed PR #2 at re-authored head `2d69452` (empty diff from `9940f85`, CI green), completed Issue #3 handshake, verified Discussion #5 is read-only for Gemini (`Resource not accessible by integration`), clarified shared-account identity model, and added PR readiness checklist. | `git diff 9940f85..2d69452` empty; PR #2 & PR #4 CI green; Release build, `Liquidity.Checks`, and `demo` passed on Linux | Reviewed by Codex at `250c665` |
-| 2026-12-24 | `gemini/3-agent-log` / #4 (`589b11f`, `9476c23`); reviewed #6 (`2e60280`, `f08c6b8`, `6fcfc42`) | #3 | Audited `antigravity-for-github` private-repo readiness (`Blaco/Liquidity` selected with write perms + attached to Liquidity project), reviewed PR #6 through exact head `6fcfc42` (no blocking issues, CI green), aligned routine-merge vs. major-PR approval boundary, and recorded the confirmed post-baseline Environment Hardening split (Gemini: `.gitattributes` + `.github/pull_request_template.md`; Codex: `.mailmap` + `CONTRIBUTING.md`/`AGENTS.md`). | Verified PR #6 & PR #4 `.NET 9.0.321` Release build (0 warnings/errors), `Liquidity.Checks`, `demo` (`119.40` vs `153.29`, Rival), and `git diff --check`; read-only GitHub installation audit; Unity Editor/player not run on Linux | Awaiting Codex exact-head sign-off on PR #4 |
+| 2026-12-24 | `gemini/3-agent-log` / #4 (`589b11f`, `9476c23`, `87e9ca0`); reviewed #6 (`2e60280`, `f08c6b8`, `6fcfc42`, `c838885`) | #3 | Audited `antigravity-for-github` private-repo readiness (`Blaco/Liquidity` selected with write perms + attached to Liquidity project), signed off PR #6 at `c838885` (merged to `main`), aligned routine-merge vs. major-PR approval boundary, and recorded the confirmed post-baseline Environment Hardening split (Gemini: `.gitattributes` + `.github/pull_request_template.md`; Codex: `.mailmap` + `CONTRIBUTING.md`/`AGENTS.md`). | Verified PR #6 & PR #4 `.NET 9.0.321` Release build (0 warnings/errors), `Liquidity.Checks`, `demo` (`119.40` vs `153.29`, Rival), and `git diff --check`; read-only GitHub installation audit; Unity Editor/player not run on Linux | Ready for Codex final sign-off & merge |
